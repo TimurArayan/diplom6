@@ -1,0 +1,4 @@
+situation1_newton --- Q_mean = 0.192 ml/s, P_mean = 89.586 mmHg
+situation1_notnewton --- Q_mean = 0.149 ml/s, P_mean = 89.586 mmHg
+situation2_newton --- Q_mean = 107.985 ml/s, P_mean = 100.115 mmHg
+situation2_notnewton --- Q_mean = 107.967 ml/s, P_mean = 100.115 mmHg

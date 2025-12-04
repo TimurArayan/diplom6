@@ -1,0 +1,79 @@
+\documentclass[a4paper,landscape,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{amsmath}
+\geometry{margin=1.5cm}
+
+\begin{document}
+	
+	\subsection*{Строка 24, ньютоновская кровь}
+	\begin{tabular}{|c|c|c|}
+		\hline
+		& P\_mean mmHg & Q\_mean ml/s\\
+		\hline
+		табличные результаты & 89.6  & 0.2 \\
+		\hline
+		мои результаты & 89.586 & 0.192 \\
+		\hline
+	\end{tabular}
+	\begin{center}
+		\includegraphics[width=0.63\textwidth]{situation1_newton.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{Строка 24, неньютоновская кровь}
+	\begin{tabular}{|c|c|c|}
+		\hline
+		& P\_mean mmHg& Q\_mean ml/s \\
+		\hline
+		табличные результаты & 89.6  & 0.2 \\
+		\hline
+		мои результаты & 89.586 & 0.149 \\
+		\hline
+	\end{tabular}
+	\begin{center}
+		\includegraphics[width=0.63\textwidth]{situation1_notnewton.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{Строка 1, ньютоновская кровь}
+	\begin{tabular}{|c|c|c|}
+		\hline
+		& P\_mean mmHg& Q\_mean ml/s \\
+		\hline
+		табличные результаты & 100.1 & 102.8 \\
+		\hline
+		мои результаты & 100.115 & 107.985 \\
+		\hline
+	\end{tabular}
+	\begin{center}
+		\includegraphics[width=0.63\textwidth]{situation2_newton.png}
+	\end{center}
+	
+	\newpage
+	\subsection*{Строка 1, неньютоновская кровь}
+	\begin{tabular}{|c|c|c|}
+		\hline
+		& P\_mean mmHg& Q\_mean ml/s \\
+		\hline
+		табличные результаты & 100.1 & 102.8 \\
+		\hline
+		мои результаты & 100.115 & 107.967 \\
+		\hline
+	\end{tabular}
+	\begin{center}
+		\includegraphics[width=0.63\textwidth]{situation2_notnewton.png}
+	\end{center}
+	
+	
+	\newpage
+	\subsection*{Строка 24, A=const, начальные данные совпадают с первой страницей}
+	\begin{center}
+		\includegraphics[width=0.9\textwidth]{ode.png}
+	\end{center}
+	
+	
+\end{document}

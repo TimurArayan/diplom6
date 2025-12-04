@@ -1,0 +1,115 @@
+\documentclass[a4paper,14pt]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{hyperref}
+\usepackage{bm}
+\usepackage{geometry}
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm}
+\usepackage{enumitem}
+\setlist{itemsep=4pt, topsep=4pt}
+
+\title{Подробный вывод стационарных начальных условий для 1D модели трубы + Windkessel}
+\author{ }
+\date{}
+
+\begin{document}
+	\section{Формирование начальных условий}
+	\subsection{Исходные уравнения}
+
+	Исходная система:
+	\begin{align}
+		\frac{\partial A}{\partial t} + \frac{\partial Q}{\partial x} &= 0, \label{mass} \\
+		\frac{\partial Q}{\partial t} + \frac{\partial}{\partial x}\!\Bigl(\alpha\frac{Q^2}{A}\Bigr)
+		+ \frac{A}{\rho}\frac{\partial P}{\partial x}
+		&= -K_R\frac{Q}{A} + A g\sin\theta, \label{momentum}
+	\end{align}
+	и закон упругости стенки:
+	\begin{equation}\label{wall}
+		P(A) = P_{\rm ext} + \beta\bigl(\sqrt{A}-\sqrt{A_0}\bigr).
+	\end{equation}
+	
+	\subsection{Стационарный предел и следствие для потока}
+	В стационарном состоянии \(\partial/\partial t = 0\). Тогда из \eqref{mass} следует
+	\[
+	\frac{dQ}{dx}=0 \quad\Rightarrow\quad Q(x)=\text{const}=Q.
+	\]
+	Подставляя \(\partial Q/\partial t=0\) в \eqref{momentum} получаем:
+	\begin{equation}\label{momentum_stationary}
+		\frac{d}{dx}\!\Bigl(\alpha\frac{Q^2}{A}\Bigr) + \frac{A}{\rho}\frac{dP}{dx}
+		= -K_R\frac{Q}{A} + A g\sin\theta.
+	\end{equation}
+	
+	\subsection{Разбор конвективного члена и обоснование аппроксимации}
+	Рассмотрим первый член в \eqref{momentum_stationary}:
+	\[
+	\frac{d}{dx}\!\Bigl(\alpha\frac{Q^2}{A}\Bigr) = \alpha Q^2 \frac{d}{dx}\!\Bigl(\frac{1}{A}\Bigr)
+	= -\alpha Q^2\frac{1}{A^2}\frac{dA}{dx}.
+	\]
+	Этот вклад отражает изменение кинетической энергии вдоль трубы. В ряде практических ситуаций можно принять:
+	\[
+	\frac{d}{dx}\!\Bigl(\alpha\frac{Q^2}{A}\Bigr)\approx 0.
+	\]
+	Это приближение выкидывает инерционный конвективный вклад и сильно упрощает уравнение.
+	
+	\subsection{Получение уравнения на \(\dfrac{dP}{dx}\)}
+	Приняв \(\dfrac{d}{dx}(\alpha Q^2/A)\approx 0\) в \eqref{momentum_stationary}, имеем:
+	\[
+	\frac{A}{\rho}\frac{dP}{dx} = -K_R\frac{Q}{A} + A g\sin\theta.
+	\]
+	Разделим на \(A/\rho\):
+	\[
+	\frac{dP}{dx} = \rho\Bigl(-\frac{K_R Q}{A^2} + g\sin\theta\Bigr).
+	\]
+
+	
+	\subsection{Windkessel (R\textsubscript{1}-C-R\textsubscript{2}) в стационарном пределе}
+	Трёхэлементный Windkessel задаётся уравнениями:
+	\[
+	C\frac{dP_c}{dt} + \frac{P_c-P_v}{R_2} = Q_{\rm out},\qquad 
+	P_{\rm end} - P_c = R_1 Q_{\rm out},
+	\]
+	где \(P_c\) — «компартментное» давление Windkessel, \(P_v\) — венозное фоновое давление, \(Q_{\rm out}\) — поток в сторону R2 (в стационарности он равен Q). В стационарном пределе \(\dfrac{dP_c}{dt}=0\), поэтому:
+	\begin{align}
+		Q &= \frac{P_c - P_v}{R_2}, \label{wk1}\\
+		P_{\rm end} &= P_c + R_1 Q. \label{wk2}
+	\end{align}
+	
+	\subsection{Если $Q_0$ известно}
+	В случае, когда стационарный поток $Q_0$ задан напрямую, задача упрощается, так как отпадает необходимость решать систему на два неизвестных. Давление по длине сосуда определяется интегрированием уравнения:
+	\[
+	\frac{dP}{dx} = -R_1Q_0.
+	\]
+	
+	\subsection{Иначе}
+	Алгоритм:
+	\begin{enumerate}
+		\item Для заданного \(Q\) интегрируем по \(x\) ОДУ
+		\[
+		\frac{dP}{dx} = \rho\Bigl(-\frac{K_R Q}{A(P)^2} + g\sin\theta\Bigr),
+		\]
+		с начальным условием \(P(0)=P_{\rm in}\) и получаем \(P(x)\) и \(P_{\rm end} = P(L;Q)\).
+		\item Требуем согласованности с Windkessel: для неизвестных \(Q\) и \(P_c\) выполняются \eqref{wk1}, \eqref{wk2}.
+	\end{enumerate}
+	Это даёт систему двух уравнений для \((Q,P_c)\):
+	\[
+	\begin{cases}
+		F_1(Q,P_c) = Q - \dfrac{P_c-P_v}{R_2} = 0,\\[6pt]
+		F_2(Q,P_c) = P_{\rm end}(Q) - (P_c + R_1 Q) = 0.
+	\end{cases}
+	\]
+	Эта система решается численно.
+	
+	\paragraph{Начальное приближение}
+	\[
+	A(x,0)_{\rm guess} = A_0,\qquad
+	Q(x,0)_{\rm guess} = Q_{mean}.
+	\]
+	
+	
+	
+\end{document}
+
+
+
